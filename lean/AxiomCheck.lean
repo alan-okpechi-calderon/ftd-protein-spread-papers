@@ -1,0 +1,20 @@
+import FTD
+-- Paper 1
+#print axioms FTD.Net.theorem1
+#print axioms FTD.Net.theorem1_unreached
+#print axioms FTD.Net.theorem2
+#print axioms FTD.Net.corollary3_full
+#print axioms FTD.Prop4.prop4_value
+#print axioms FTD.Net.sol_mem_Icc
+#print axioms FTD.Net.sol_pos
+#print axioms FTD.Net.lemma5
+#print axioms FTD.Net.lemma6
+#print axioms FTD.Net.LP.lemma2c
+#print axioms FTD.Net.LP.lemma3
+#print axioms FTD.Net.LP.lemma4a_c
+#print axioms FTD.Net.LP.lemma4b_c
+#print axioms FTD.Net.exists_seeds_and_sols
+#print axioms FTD.Net.Instance.instance_conclusions
+#print axioms FTD.Arrival.lemma1
+#print axioms FTD.Arrival.log_c_identity
+#print axioms FTD.Arrival.corollary3

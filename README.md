@@ -12,7 +12,7 @@ Alan Okpechi Calderón · manuscript drafts, 27 December 2026
 
 Each paper is given as Markdown (`.md`) and Word (`.docx`).
 
-The Lean 4 formalisation of parts of these papers is not included here; it will be published later.
+`lean/` holds a Lean 4 (Mathlib) formalisation of paper 1: Theorems 1 and 2 and Corollary 3 are proved in full, using only the standard axioms (see `lean/README.md`). Paper 2 is not formalised here.
 
 ## Code
 
