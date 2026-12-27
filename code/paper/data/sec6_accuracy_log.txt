@@ -1,0 +1,4 @@
+[log] gamma=0.1 hops=[66, 4]  Thm1 err: mean -0.100 max|.| 0.875 (1-hop mean -0.089)  Thm2 err: mean +1.140 max|.| 1.657  crit max 1.1 median 0.33  worst Thm1 region R_bankssts
+[log] gamma=0.01 hops=[66, 4]  Thm1 err: mean -0.037 max|.| 0.251 (1-hop mean -0.029)  Thm2 err: mean +1.896 max|.| 2.450  crit max 0.23 median 0.066  worst Thm1 region R_cuneus
+[log] gamma=0.001 hops=[66, 4]  Thm1 err: mean -0.012 max|.| 0.176 (1-hop mean -0.005)  Thm2 err: mean +2.327 max|.| 2.898  crit max 0.034 median 0.0098  worst Thm1 region R_cuneus
+[log] gamma=0.0001 hops=[66, 4]  Thm1 err: mean -0.006 max|.| 0.135 (1-hop mean -0.001)  Thm2 err: mean +2.621 max|.| 3.208  crit max 0.0046 median 0.0013  worst Thm1 region R_cuneus

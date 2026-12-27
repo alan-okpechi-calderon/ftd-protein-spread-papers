@@ -1,0 +1,42 @@
+# Network models of misfolded-protein spread in frontotemporal dementia: two papers
+
+Alan Okpechi Calderón · manuscript drafts, 27 December 2026
+
+## Papers
+
+1. **Arrival times of misfolded-protein spread on brain networks: a sharp asymptotic law and the logarithmic delay missed by linearisation** (`paper1/`).
+   Proves a sharp asymptotic law, up to o(1) as transport γ → 0, for the time at which each reachable brain region is reached in a network Fisher–KPP model, and shows that the linearised model predicts every such arrival too early by a time that grows like (1/α) log log(1/γ).
+
+2. **Whether and where: spectral thresholds and seed identifiability for network models of misfolded-protein spread** (`paper2/`).
+   Proves that whether a seed of misfolded protein dies out or spreads on a connected brain network is decided by the top eigenvalue of the growth–transport matrix, gives the smallest sufficient dose of extra clearance confined to chosen regions and when such a dose exists, and, for linear network diffusion, shows when the region where spread started can be recovered from whole-brain snapshots, without noise and with noise.
+
+Each paper is given as Markdown (`.md`) and Word (`.docx`).
+
+The Lean 4 formalisation of parts of these papers is not included here; it will be published later.
+
+## Code
+
+`code/` holds the Python scripts that produce the numbers in both papers, laid out so that their relative paths work. Run each with `python3 -I <script> [args]` (numpy and scipy; a few checks use sympy or mpmath).
+
+The connectome data are not copied into this repository. Fetch them first:
+
+```
+python3 -I code/paper/data/fetch_connectome.py
+```
+
+This downloads the Human Connectome Project DK-82 group structural connectome distributed with the ENIGMA Toolbox (pinned commit) into `code/paper/data/`. Use of the data is subject to the ENIGMA Toolbox and HCP terms.
+
+Below, `<struct>` and `<labels>` are `code/paper/data/hcp_dk82_struct.csv` and `code/paper/data/hcp_dk82_labels.csv`; `log` uses the weights as distributed and `exp` undoes the log scaling. `t4_new.py` and `t3_graph8.py` write `W10.npy` / `W8.npy` into the current directory.
+
+### Paper 1
+- §5 path table, 8-node table, linear model: `code/paper/code/run2.py`, `run3.py`, `t2_path8.py`, `t4_new.py`; second solver: `code/paper/referee/r3/t3_graph8.py`.
+- Proposition 4 exact check: `code/paper/code/cd_check.py`.
+- §6.2 table and gaps: `code/paper/code/sec6.py <struct> <labels> {log|exp} accuracy`; correlations with root-finding: `code/paper/code/final_check/indep62.py <struct> <labels> {log|exp} 0.1,0.01,0.001,0.0001`.
+- §6.3 staging, pair permutation, Holm, hop-only p: `code/paper/code/sec6.py <struct> <labels> {log|exp} order` and `code/paper/code/final_check/indep63.py <struct> <labels>`; symmetric seed null: `code/paper/code/final_check/symnull.py <struct> <labels> 1.0,0.5,0.25,0.15,0.10` (output `symnull_all.txt`); mapping sensitivity: `code/paper/code/final_check/mapsens.py <struct> <labels>`; finite-γ staging: `code/paper/code/final_check/simstage.py <struct> <labels> {log|exp} <gammas>`.
+- Appendix A: `code/paper/code/check_brunet_derrida.py`, `check_putra_ansatz.py`.
+- Stored outputs: `code/paper/data/sec6_*.txt`, `check_new.txt`, `check_path8.txt`.
+
+### Paper 2
+- Part I numerical checks: `code/ftd-clearance/code/check.py`, `fo.py`; random reruns: `code/paper2/code/final_check/rand13.py`, `p14.py`, `p15.py`, `extra.py`.
+- Part II numerical checks: `code/seed-recovery/scripts/check1.py`, `check2.py`, `check3.py`; `code/seed-recovery/referee-scripts/referee1/t34_bounds.py`; `code/seed-recovery/referee-scripts/referee2/v_misc.py`, `v_atrophy9.py`, `v_thm7.py`, `v_sec9.py`; `code/paper2/code/final_check/p2.py`, `p2b.py`, `p3.py`.
+- Section 4: `code/paper2/code/hcp_spectral.py <struct> <labels>` (output `hcp_spectral_results.txt`), `code/paper2/code/d_theta_check.py`; independent checks: `code/paper2/code/final_check/indep.py`, `base10.py`.

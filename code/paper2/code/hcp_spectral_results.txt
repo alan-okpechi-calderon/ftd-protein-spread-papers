@@ -1,0 +1,30 @@
+== log weights: mu2=0.1839 mu3=0.2041 mu4=0.2224 mu_max=2.119 gap mu3-mu2=0.0201
+   Fiedler sides: positive side has 41 L / 13 R; negative side 0 L / 28 R
+   R_insula vs L_temporalpole: Fiedler -0.028 / +0.049 -> opposite sides
+   R_insula vs R_temporalpole: Fiedler -0.028 / -0.022 -> same side
+   L_insula vs L_temporalpole: Fiedler +0.040 / +0.049 -> same side
+   R_medialorbitofrontal vs L_temporalpole: Fiedler +0.009 / +0.049 -> same side
+   L_parsopercularis vs L_temporalpole: Fiedler +0.046 / +0.049 -> same side
+   targeted clearance on single R insula: lambda_D = 0.0208  (feasible iff r0/rho < 0.0208)
+   targeted clearance on single R medial OFC: lambda_D = 0.0115  (feasible iff r0/rho < 0.0115)
+   targeted clearance on pattern I (12: OFC, IFG, amygdala): lambda_D = 0.1085  (feasible iff r0/rho < 0.1085)
+   targeted clearance on frontal lobe (DK frontal, 22): lambda_D = 0.1479  (feasible iff r0/rho < 0.1479)
+   targeted clearance on one hemisphere (41): lambda_D = 0.1572  (feasible iff r0/rho < 0.1572)
+   pattern-I dose, rho=1, r0=0.0271: theta*=0.2390  check lambda_max after dose=-5.94e-16; uniform dose would be 0.0271
+   pattern-I dose, rho=1, r0=0.0542: theta*=0.6918  check lambda_max after dose=-1.39e-16; uniform dose would be 0.0542
+   pattern-I dose, rho=1, r0=0.0976: theta*=5.8172  check lambda_max after dose=-7.13e-17; uniform dose would be 0.0976
+== exp weights: mu2=0.0848 mu3=0.1256 mu4=0.1381 mu_max=5.445 gap mu3-mu2=0.0408
+   Fiedler sides: positive side has 41 L / 0 R; negative side 0 L / 41 R
+   R_insula vs L_temporalpole: Fiedler -0.105 / +0.190 -> opposite sides
+   R_insula vs R_temporalpole: Fiedler -0.105 / -0.191 -> same side
+   L_insula vs L_temporalpole: Fiedler +0.101 / +0.190 -> same side
+   R_medialorbitofrontal vs L_temporalpole: Fiedler -0.022 / +0.190 -> opposite sides
+   L_parsopercularis vs L_temporalpole: Fiedler +0.071 / +0.190 -> same side
+   targeted clearance on single R insula: lambda_D = 0.0141  (feasible iff r0/rho < 0.0141)
+   targeted clearance on single R medial OFC: lambda_D = 0.0066  (feasible iff r0/rho < 0.0066)
+   targeted clearance on pattern I (12: OFC, IFG, amygdala): lambda_D = 0.0515  (feasible iff r0/rho < 0.0515)
+   targeted clearance on frontal lobe (DK frontal, 22): lambda_D = 0.0808  (feasible iff r0/rho < 0.0808)
+   targeted clearance on one hemisphere (41): lambda_D = 0.0612  (feasible iff r0/rho < 0.0612)
+   pattern-I dose, rho=1, r0=0.0129: theta*=0.1157  check lambda_max after dose=+6.35e-16; uniform dose would be 0.0129
+   pattern-I dose, rho=1, r0=0.0257: theta*=0.3446  check lambda_max after dose=+2.66e-16; uniform dose would be 0.0257
+   pattern-I dose, rho=1, r0=0.0463: theta*=3.1188  check lambda_max after dose=-1.62e-16; uniform dose would be 0.0463

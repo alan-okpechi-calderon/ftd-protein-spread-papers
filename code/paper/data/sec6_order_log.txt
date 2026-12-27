@@ -1,0 +1,5 @@
+[log] edges kept 1.00 (1190): rho hop 0.26  rho order 0.57  pair-perm p 0.0017  random seeds>=obs 0.1%  unreachable 0  stage-IV hops [1, 1, 1, 1, 1, 1, 1, 2]  stage-II hops>=2: 0/28
+[log] edges kept 0.50 (595): rho hop 0.73  rho order 0.62  pair-perm p 0.0012  random seeds>=obs 0.1%  unreachable 0  stage-IV hops [2, 2, 2, 2, 2, 2, 2, 2]  stage-II hops>=2: 3/28
+[log] edges kept 0.25 (297): rho hop 0.55  rho order 0.44  pair-perm p 0.0198  random seeds>=obs 0.1%  unreachable 0  stage-IV hops [2, 2, 3, 3, 3, 3, 3, 3]  stage-II hops>=2: 12/28
+[log] edges kept 0.15 (178): rho hop 0.32  rho order 0.38  pair-perm p 0.0464  random seeds>=obs 0.0%  unreachable 2  stage-IV hops [3, 3, 4, 4, 4, 4, 4, 4]  stage-II hops>=2: 20/28
+[log] edges kept 0.10 (119): rho hop 0.40  rho order 0.35  pair-perm p 0.0600  random seeds>=obs 0.1%  unreachable 4  stage-IV hops [4, 4, 4, 4, 5, 5, 5, 5]  stage-II hops>=2: 20/28
