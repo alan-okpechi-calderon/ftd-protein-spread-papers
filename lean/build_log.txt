@@ -1,3 +1,3 @@
-lake build: Build completed successfully (5889 jobs).
-Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
-Sun Dec 27 19:15:31 UTC 2026
+lake build (Lean 4.38.0-rc2, Mathlib 28937b8): Build completed successfully (6201 jobs).
+lake env lean AxiomCheck.lean: 34 results, each depends only on [propext, Classical.choice, Quot.sound].
+Run at: Mon Dec 28 04:53:54 UTC 2026, after the last source edit.

@@ -1,6 +1,6 @@
 # Network models of misfolded-protein spread in frontotemporal dementia: two papers
 
-Alan Okpechi Calderón · manuscript drafts, 27 December 2026
+Alan Okpechi Calderón · manuscript drafts, 28 December 2026
 
 ## Papers
 
@@ -12,7 +12,7 @@ Alan Okpechi Calderón · manuscript drafts, 27 December 2026
 
 Each paper is given as Markdown (`.md`) and Word (`.docx`).
 
-`lean/` holds a Lean 4 (Mathlib) formalisation of paper 1: Theorems 1 and 2 and Corollary 3 are proved in full, using only the standard axioms (see `lean/README.md`). Paper 2 is not formalised here.
+`lean/` holds a Lean 4 (Mathlib) formalisation, using only the standard axioms (see `lean/README.md`). For paper 1, Theorems 1 and 2 and Corollary 3 are proved in full. For paper 2, the identifiability results Lemma II.1.1, Theorem II.1, Corollary II.1.3, Theorem II.2(a)–(c) (with uniqueness of the linear solution), Lemma II.9.1 and Theorem II.9 are proved; the rest of paper 2 (including Part I, Theorems II.3–II.8 and Proposition II.10; the full list is in paper 2 Section 5.3) is proved on paper only, as paper 2 Section 5.3 states.
 
 ## Code
 

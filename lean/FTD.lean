@@ -1,5 +1,8 @@
-import FTD.Model
+import FTD.SeedIdentifiability
 import FTD.ArrivalTimes
+import FTD.Extras
+import FTD.NonVacuity
+import FTD.Model
 import FTD.Basics
 import FTD.LinearPhase
 import FTD.Seeds
@@ -7,4 +10,5 @@ import FTD.Prop4
 import FTD.Theorem2
 import FTD.Induction
 import FTD.Theorem1
+import FTD.Paper2
 import FTD.Instance
