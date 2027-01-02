@@ -48,3 +48,9 @@ The connectome is the group-averaged HCP structural connectivity matrix on the D
 Data were provided in part by the Human Connectome Project, WU-Minn Consortium (Principal Investigators: David Van Essen and Kamil Ugurbil; 1U54MH091657) funded by the 16 NIH Institutes and Centers that support the NIH Blueprint for Neuroscience Research; and by the McDonnell Center for Systems Neuroscience at Washington University.
 
 The post-mortem staging used in paper 1, Section 6, is taken from the published patterns of Brettschneider et al. (2014), as described there; no patient-level data are used anywhere.
+
+## Licence
+
+- **Papers** (`paper1/`, `paper2/`: the `.md`, `.docx` and `.pdf` files): Creative Commons Attribution 4.0 International (CC BY 4.0); see `LICENSE-papers`.
+- **Code, Lean and other repository files** (`code/`, `lean/`, `tools/`, this README): MIT licence; see `LICENSE`.
+- **Connectome data:** not part of this repository and not covered by either licence; it keeps the ENIGMA Toolbox and HCP terms described above. The stored outputs in `code/` (for example `sec6_*.txt`, `hcp_spectral_results.txt`) hold summary numbers computed from that matrix, not the matrix itself.
