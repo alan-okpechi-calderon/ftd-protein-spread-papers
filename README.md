@@ -1,6 +1,6 @@
 # Network models of misfolded-protein spread in frontotemporal dementia: two papers
 
-Alan Okpechi Calderón · manuscript drafts, 28 December 2026
+Alan Okpechi Calderón · manuscript drafts, 30 December 2026
 
 ## Papers
 
@@ -10,7 +10,7 @@ Alan Okpechi Calderón · manuscript drafts, 28 December 2026
 2. **Whether and where: spectral thresholds and seed identifiability for network models of misfolded-protein spread** (`paper2/`).
    Proves that whether a seed of misfolded protein dies out or spreads on a connected brain network is decided by the top eigenvalue of the growth–transport matrix, gives the smallest sufficient dose of extra clearance confined to chosen regions and when such a dose exists, and, for linear network diffusion, shows when the region where spread started can be recovered from whole-brain snapshots, without noise and with noise.
 
-Each paper is given as Markdown (`.md`) and Word (`.docx`).
+Each paper is given as Markdown (`.md`, the source), Word (`.docx`) and PDF (`.pdf`). The Word and PDF files are built from the Markdown with `tools/build_paper.sh` (pandoc and XeLaTeX).
 
 `lean/` holds a Lean 4 (Mathlib) formalisation, using only the standard axioms (see `lean/README.md`). For paper 1, Theorems 1 and 2 and Corollary 3 are proved in full. For paper 2, the identifiability results Lemma II.1.1, Theorem II.1, Corollary II.1.3, Theorem II.2(a)–(c) (with uniqueness of the linear solution), Lemma II.9.1 and Theorem II.9 are proved; the rest of paper 2 (including Part I, Theorems II.3–II.8 and Proposition II.10; the full list is in paper 2 Section 5.3) is proved on paper only, as paper 2 Section 5.3 states.
 
@@ -24,7 +24,7 @@ The connectome data are not copied into this repository. Fetch them first:
 python3 -I code/paper/data/fetch_connectome.py
 ```
 
-This downloads the Human Connectome Project DK-82 group structural connectome distributed with the ENIGMA Toolbox (pinned commit) into `code/paper/data/`. Use of the data is subject to the ENIGMA Toolbox and HCP terms.
+This downloads the Human Connectome Project DK-82 group structural connectome distributed with the ENIGMA Toolbox (pinned commit) into `code/paper/data/`. See *Data sources and acknowledgements* below.
 
 Below, `<struct>` and `<labels>` are `code/paper/data/hcp_dk82_struct.csv` and `code/paper/data/hcp_dk82_labels.csv`; `log` uses the weights as distributed and `exp` undoes the log scaling. `t4_new.py` and `t3_graph8.py` write `W10.npy` / `W8.npy` into the current directory.
 
@@ -40,3 +40,11 @@ Below, `<struct>` and `<labels>` are `code/paper/data/hcp_dk82_struct.csv` and `
 - Part I numerical checks: `code/ftd-clearance/code/check.py`, `fo.py`; random reruns: `code/paper2/code/final_check/rand13.py`, `p14.py`, `p15.py`, `extra.py`.
 - Part II numerical checks: `code/seed-recovery/scripts/check1.py`, `check2.py`, `check3.py`; `code/seed-recovery/referee-scripts/referee1/t34_bounds.py`; `code/seed-recovery/referee-scripts/referee2/v_misc.py`, `v_atrophy9.py`, `v_thm7.py`, `v_sec9.py`; `code/paper2/code/final_check/p2.py`, `p2b.py`, `p3.py`.
 - Section 4: `code/paper2/code/hcp_spectral.py <struct> <labels>` (output `hcp_spectral_results.txt`), `code/paper2/code/d_theta_check.py`; independent checks: `code/paper2/code/final_check/indep.py`, `base10.py`.
+
+## Data sources and acknowledgements
+
+The connectome is the group-averaged HCP structural connectivity matrix on the Desikan–Killiany atlas (68 cortical and 14 subcortical regions) distributed with the ENIGMA Toolbox (Larivière et al. 2021, Nat. Methods 18:698–700), fetched from https://github.com/MICA-MNI/ENIGMA at commit 4f4ff060aed4ce66e181988116385d5a21b47cd8. The ENIGMA Toolbox is released under the BSD 3-Clause licence. The matrix is derived from Human Connectome Project data (Van Essen et al. 2013, NeuroImage 80:62–79), and its use is also subject to the HCP data use terms. The matrix is not copied into this repository.
+
+Data were provided in part by the Human Connectome Project, WU-Minn Consortium (Principal Investigators: David Van Essen and Kamil Ugurbil; 1U54MH091657) funded by the 16 NIH Institutes and Centers that support the NIH Blueprint for Neuroscience Research; and by the McDonnell Center for Systems Neuroscience at Washington University.
+
+The post-mortem staging used in paper 1, Section 6, is taken from the published patterns of Brettschneider et al. (2014), as described there; no patient-level data are used anywhere.

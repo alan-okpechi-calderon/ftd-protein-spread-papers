@@ -1,6 +1,6 @@
 # Arrival times of misfolded-protein spread on brain networks: a sharp asymptotic law and the logarithmic delay missed by linearisation
 
-Alan Okpechi Calderón · manuscript draft, 28 December 2026
+Alan Okpechi Calderón · manuscript draft, 30 December 2026
 
 
 ## Abstract
@@ -326,6 +326,10 @@ The proof uses only the exact Duhamel identity, Gronwall's inequality, an induct
 A.1 Brunet–Derrida cascade. Brunet and Derrida (2015) study dh\_n/dt = a h\_{n−1} + h\_n while h\_n < 1, with h\_n frozen at 1 once it reaches 1, and step data h\_n(0) = 1 for n ≤ 0. Writing x\_n := e^{−t\_n} for the time t\_n at which site n reaches 1, their exact relation reduces for step data to x₁ = a/(1+a) and, for n ≥ 2, the triangular system Σ\_{m=1}^{n} x\_m (−a t\_m)^{n−m}/(n−m)! = 0, which we solved recursively for x\_n in 200-digit arithmetic (script check\_brunet\_derrida.py). With L = log(1/a), the residual t\_n − [nL − (n−1) log L − log c\_n] for n = 1, …, 6 was (0, 0, 0.054, 0.125, 0.206, 0.291) at L = 50, (0, 0, 0.0046, 0.0106, 0.0172, 0.0242) at L = 1000 and (0, 0, 0.0011, 0.0026, 0.0042, 0.0059) at L = 5000. This is Theorem 1 along a path with α = 1, unit weights, A = 1 and h(θ) = 0 (the seed is already saturated and the threshold is the saturation level).
 
 A.2 Putra et al.'s nonlinear approximation. On the unit path with logistic growth (α = 1) we used our reconstruction of their ansatz (their Section 4), p\_i(t) = P\_i(t) e^t/(1 + P\_i(t)(e^t − 1)) for region i, with seed amplitude P₀ = ½ and P\_i′ = γ e^{−t} p\_{i−1}(t), and read arrival times off p\_i = ½ (script check\_putra\_ansatz.py; the diagonal loss −γδ\_i u\_i is dropped, as it affects arrival times by O(γL)). Its residuals against Theorem 1 were (0, 0.0082, 0.0423, 0.0850, 0.1320) at L = 100 and (0, 0.0003, 0.0021, 0.0045, 0.0071) at L = 3000, equal to four decimals to those of the full model (1) in Section 5 (at L = 1000 they agree to within 10⁻⁴).
+
+## Data and acknowledgements
+
+The group structural connectome used in Section 6 was obtained from the ENIGMA Toolbox (Larivière et al. 2021), which is distributed under the BSD 3-Clause licence and provides the matrix as derived from Human Connectome Project data (Van Essen et al. 2013). Data were provided in part by the Human Connectome Project, WU-Minn Consortium (Principal Investigators: David Van Essen and Kamil Ugurbil; 1U54MH091657) funded by the 16 NIH Institutes and Centers that support the NIH Blueprint for Neuroscience Research; and by the McDonnell Center for Systems Neuroscience at Washington University. The matrix is not redistributed with this paper; the code repository (https://github.com/alan-okpechi-calderon/ftd-protein-spread-papers) contains a script that downloads it from the ENIGMA Toolbox at a pinned commit, together with the code behind every number reported here.
 
 ## References
 

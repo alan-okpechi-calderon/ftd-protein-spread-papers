@@ -1,6 +1,6 @@
 # Whether and where: spectral thresholds and seed identifiability for network models of misfolded-protein spread
 
-Alan Okpechi Calderón · manuscript draft, 28 December 2026
+Alan Okpechi Calderón · manuscript draft, 30 December 2026
 
 ## Abstract
 
@@ -161,7 +161,9 @@ Fix r and let λ₀(ρ) = λ\_max(−ρL + diag r). Let r̄ be the mean of r, σ
 3. If σ > 0, then for every ρ ≥ 0
 
 
-$$\frac{\sqrt{h^2+4\sigma^2}-h}{2} \;\le\; \lambda_0(\rho)-\bar r \;\le\; \frac{\sqrt{g^2+4\sigma^2}-g}{2}, \qquad h=\bar r - v^{\mathsf T}\mathrm{diag}(r)\,v+\rho\, v^{\mathsf T}Lv,\quad g=\rho\mu_2-(r_{\max}-\bar r).$$
+$$\frac{\sqrt{h^2+4\sigma^2}-h}{2} \;\le\; \lambda_0(\rho)-\bar r \;\le\; \frac{\sqrt{g^2+4\sigma^2}-g}{2},$$
+
+$$h=\bar r - v^{\mathsf T}\mathrm{diag}(r)\,v+\rho\, v^{\mathsf T}Lv,\qquad g=\rho\mu_2-(r_{\max}-\bar r).$$
 
 
 4. As ρ → ∞,
@@ -274,11 +276,11 @@ A decoder is any map from data to a region. Noise η is arbitrary with ‖η‖ 
 
 **Lemma II.1.1.** Let H be a symmetric positive definite matrix and i ≠ j. Then He\_j is not a scalar multiple of e\_i.
 
-\*Proof.\* The j-th entry of He\_j is e\_jᵀHe\_j > 0, while every multiple of e\_i has j-th entry 0. ∎
+*Proof.* The j-th entry of He\_j is e\_jᵀHe\_j > 0, while every multiple of e\_i has j-th entry 0. ∎
 
 **Theorem II.1 (filter-blind identifiability).** Let L be any real symmetric matrix and let h, h′ be functions on its spectrum with h > 0 and h′ > 0 there. If c·h(L)e\_s = c′·h′(L)e\_s′ with c, c′ ≠ 0, then s = s′.
 
-\*Proof.\* h(L) is invertible and h(L)^{−1}h′(L) = (h′/h)(L) is symmetric with positive eigenvalues, hence positive definite. The hypothesis gives e\_s = (c′/c)(h′/h)(L)e\_s′, which contradicts Lemma II.1.1 if s ≠ s′. ∎
+*Proof.* h(L) is invertible and h(L)^{−1}h′(L) = (h′/h)(L) is symmetric with positive eigenvalues, hence positive definite. The hypothesis gives e\_s = (c′/c)(h′/h)(L)e\_s′, which contradicts Lemma II.1.1 if s ≠ s′. ∎
 
 Unknown parameters only change the positive filter, and the theorem allows the two filters to differ, so no parameter needs to be known. Covered observation models include:
 
@@ -292,11 +294,11 @@ Unknown parameters only change the positive filter, and the theorem allows the t
 
 **Corollary II.1.3 (seed, amount and age).** For the pure diffusion snapshot y = cK\_θe\_s, the triple (s, c, θ) is determined by y.
 
-\*Proof.\* s is unique by Theorem II.1. By (F2), c = 1ᵀy. Since n ≥ 2, e\_s is not a multiple of 1, so P\_ke\_s ≠ 0 for some k ≥ 2, and ‖P\_ky‖ = ce^{−θμ\_k}‖P\_ke\_s‖ is strictly decreasing in θ. ∎
+*Proof.* s is unique by Theorem II.1. By (F2), c = 1ᵀy. Since n ≥ 2, e\_s is not a multiple of 1, so P\_ke\_s ≠ 0 for some k ≥ 2, and ‖P\_ky‖ = ce^{−θμ\_k}‖P\_ke\_s‖ is strictly decreasing in θ. ∎
 
 **Theorem II.2 (onset time needs two scans).** (a) For x′ = −βLx with β, T > 0 unknown, one snapshot never determines β or T: (β, T) and (λβ, T/λ) give the same snapshot for every λ > 0. (b) Snapshots y₁ = x(T) and y₂ = x(T + Δ) with known Δ > 0 determine s, c, β and T. (c) With clearance, x′ = −βLx − γx and γ ≥ 0 unknown, two such snapshots determine s, c, β, γ and T.
 
-\*Proof.\* (a) x(T) depends on (β, T) only through βT. (b) Corollary II.1.3 applied to y₁ and y₂ gives s, c, θ₁ = βT and θ₂ = β(T + Δ), so β = (θ₂ − θ₁)/Δ and T = θ₁/β. (c) Now y\_j = ce^{−γt\_j}K\_{βt\_j}e\_s. The mass m\_j = 1ᵀy\_j = ce^{−γt\_j} and the normalized profile y\_j/m\_j = K\_{βt\_j}e\_s give θ\_j = βt\_j by Corollary II.1.3. Then β and T follow as in (b), γ = ln(m₁/m₂)/Δ and c = m₁e^{γT}. ∎
+*Proof.* (a) x(T) depends on (β, T) only through βT. (b) Corollary II.1.3 applied to y₁ and y₂ gives s, c, θ₁ = βT and θ₂ = β(T + Δ), so β = (θ₂ − θ₁)/Δ and T = θ₁/β. (c) Now y\_j = ce^{−γt\_j}K\_{βt\_j}e\_s. The mass m\_j = 1ᵀy\_j = ce^{−γt\_j} and the normalized profile y\_j/m\_j = K\_{βt\_j}e\_s give θ\_j = βt\_j by Corollary II.1.3. Then β and T follow as in (b), γ = ln(m₁/m₂)/Δ and c = m₁e^{γT}. ∎
 
 So, for exact data, one scan fixes the location and two fix the onset date. The rest of this part shows why that is not the practical answer.
 
@@ -327,7 +329,7 @@ $$\frac{d_\theta(s,s')}{\sqrt{1+(n-1)e^{-2\theta\mu_2}}}\;\le\;\delta_\theta(s,s
 $$e^{-\theta\mu_{k^*}}\,\lVert P_{k^*}(e_s-e_{s'})\rVert\;\le\; d_\theta(s,s')\;\le\;\sqrt{2}\,e^{-\theta\mu_{k^*}}.$$
 
 
-\*Proof.\* (a) Since ‖η‖ < c‖u\_s‖, ⟨y, u\_s⟩ = c‖u\_s‖² + ⟨η, u\_s⟩ > 0, so the angle ∠(y, u\_s) is acute, and sin∠(y, u\_s) = dist(cu\_s, span y)/‖cu\_s‖ ≤ ‖cu\_s − y‖/‖cu\_s‖ = ‖η‖/(c‖u\_s‖) < sin(ω\_s/2). So ∠(y, u\_s) < ω\_s/2. For s′ ∈ S, s′ ≠ s, the triangle inequality for angles gives ∠(y, u\_s′) ≥ ω(s,s′) − ∠(y, u\_s) > ω\_s/2 > ∠(y, u\_s). If ∠(y, u\_s′) ≤ π/2, its sine is larger, so dist(y, ray\_s′) > dist(y, ray\_s); otherwise dist(y, ray\_s′) = ‖y‖ > dist(y, ray\_s). Either way the decoder returns s.
+*Proof.* (a) Since ‖η‖ < c‖u\_s‖, ⟨y, u\_s⟩ = c‖u\_s‖² + ⟨η, u\_s⟩ > 0, so the angle ∠(y, u\_s) is acute, and sin∠(y, u\_s) = dist(cu\_s, span y)/‖cu\_s‖ ≤ ‖cu\_s − y‖/‖cu\_s‖ = ‖η‖/(c‖u\_s‖) < sin(ω\_s/2). So ∠(y, u\_s) < ω\_s/2. For s′ ∈ S, s′ ≠ s, the triangle inequality for angles gives ∠(y, u\_s′) ≥ ω(s,s′) − ∠(y, u\_s) > ω\_s/2 > ∠(y, u\_s). If ∠(y, u\_s′) ≤ π/2, its sine is larger, so dist(y, ray\_s′) > dist(y, ray\_s); otherwise dist(y, ray\_s′) = ‖y‖ > dist(y, ray\_s). Either way the decoder returns s.
 
 (b) cu\_s and c′u\_s′ have the same norm m₀ = c‖u\_s‖ and meet at angle ω. With b the unit bisector of their directions, y\* = m₀·cos(ω/2)·b is at distance m₀·sin(ω/2) from both. The instance (s′, c′) has two-candidate level c′‖u\_s′‖sin(ω/2) = m₀·sin(ω/2), the same value.
 
@@ -377,11 +379,11 @@ with L\_ν = ν·3^ν.
 
 (c) Seed on the cut. If φ₂(s) = 0, then D\_θ(s,s′) ≤ 2e^{−θμ₃} for every s′.
 
-\*Proof of (a).\* The P₂-component of K\_θe\_s − λK\_te\_s′ is (A − B)φ₂ with A = e^{−θμ₂}φ₂(s) and B = λe^{−tμ₂}φ₂(s′). As A ≠ 0 and B is zero or of opposite sign, |A − B| ≥ |A| for all λ ≥ 0 and real t. For the upper bound take λ = 1 and let t → ∞: K\_te\_s′ → P₁e\_s′ = P₁e\_s, so the distance tends to ‖(I − P₁)K\_θe\_s‖, the middle expression, which is at most e^{−θμ₂}(1 − 1/n)^{1/2}. ∎
+*Proof of (a).* The P₂-component of K\_θe\_s − λK\_te\_s′ is (A − B)φ₂ with A = e^{−θμ₂}φ₂(s) and B = λe^{−tμ₂}φ₂(s′). As A ≠ 0 and B is zero or of opposite sign, |A − B| ≥ |A| for all λ ≥ 0 and real t. For the upper bound take λ = 1 and let t → ∞: K\_te\_s′ → P₁e\_s′ = P₁e\_s, so the distance tends to ‖(I − P₁)K\_θe\_s‖, the middle expression, which is at most e^{−θμ₂}(1 − 1/n)^{1/2}. ∎
 
-\*Proof of (b1).\* Take λ = 1 and t = θ − (ln χ)/μ₂ > 0, so e^{−tμ\_k} = χ^{μ\_k/μ₂}e^{−θμ\_k} for every k. The P₁ components agree, and the P₂ components agree because e^{−tμ₂}φ₂(s′) = e^{−θμ₂}φ₂(s). The rest is Σ\_{k≥3}(e^{−θμ\_k}P\_ke\_s − e^{−tμ\_k}P\_ke\_s′), with orthogonal pieces. For k ≥ 3, e^{−θμ\_k} ≤ e^{−θμ₃} and, since t > 0, e^{−tμ\_k} ≤ e^{−tμ₃} = χ^νe^{−θμ₃}. Hence the norm is at most e^{−θμ₃}‖(I − P₁ − P₂)e\_s‖ + χ^νe^{−θμ₃}‖(I − P₁ − P₂)e\_s′‖ ≤ (1 + χ^ν)e^{−θμ₃}. ∎
+*Proof of (b1).* Take λ = 1 and t = θ − (ln χ)/μ₂ > 0, so e^{−tμ\_k} = χ^{μ\_k/μ₂}e^{−θμ\_k} for every k. The P₁ components agree, and the P₂ components agree because e^{−tμ₂}φ₂(s′) = e^{−θμ₂}φ₂(s). The rest is Σ\_{k≥3}(e^{−θμ\_k}P\_ke\_s − e^{−tμ\_k}P\_ke\_s′), with orthogonal pieces. For k ≥ 3, e^{−θμ\_k} ≤ e^{−θμ₃} and, since t > 0, e^{−tμ\_k} ≤ e^{−tμ₃} = χ^νe^{−θμ₃}. Hence the norm is at most e^{−θμ₃}‖(I − P₁ − P₂)e\_s‖ + χ^νe^{−θμ₃}‖(I − P₁ − P₂)e\_s′‖ ≤ (1 + χ^ν)e^{−θμ₃}. ∎
 
-\*Proof of (b2).\* By scaling take c = 1. Fix θ ≥ θ₀, put q = ‖R‖/4, and suppose some λ > 0 and real t give ‖K\_θe\_s − λK\_te\_s′‖ < qe^{−θμ₃}. Note ‖R‖ ≤ 1 + χ^ν, so q ≤ (1 + χ^ν)/4.
+*Proof of (b2).* By scaling take c = 1. Fix θ ≥ θ₀, put q = ‖R‖/4, and suppose some λ > 0 and real t give ‖K\_θe\_s − λK\_te\_s′‖ < qe^{−θμ₃}. Note ‖R‖ ≤ 1 + χ^ν, so q ≤ (1 + χ^ν)/4.
 
 Step 1 (amount). The P₁-component has norm |1 − λ|/√n, so |1 − λ| < √nqe^{−θμ₃} ≤ 1/2, using e^{−θμ₃} ≤ e^{−θ(μ₃−μ₂)} and the second entry of θ₀.
 
@@ -391,7 +393,7 @@ Step 3 (transfer to mode 3). Raising e^{−tμ₂} = χe^{−θμ₂}(1 + ξ₁)
 
 Step 4 (mode 3). The P₃-component is e^{−θμ₃}(R − ξ₂χ^νP₃e\_s′), of norm at least e^{−θμ₃}(‖R‖ − |ξ₂|χ^ν). By Steps 1–2, |ξ₂|χ^ν ≤ L\_νχ^νq(√n + 1/|φ₂(s)|)e^{−θ(μ₃−μ₂)} ≤ ‖R‖/2 by the fourth entry. So the P₃-component alone has norm at least 2qe^{−θμ₃}, a contradiction. ∎
 
-\*Proof of (c).\* Take λ = 1 and t = θμ₃/μ₂. The P₁ components cancel. Because P₂e\_s = 0, ‖(I − P₁)K\_θe\_s‖ = ‖(I − P₁ − P₂)K\_θe\_s‖ ≤ e^{−θμ₃}, and ‖(I − P₁)K\_te\_s′‖ ≤ e^{−tμ₂} = e^{−θμ₃}. ∎
+*Proof of (c).* Take λ = 1 and t = θμ₃/μ₂. The P₁ components cancel. Because P₂e\_s = 0, ‖(I − P₁)K\_θe\_s‖ = ‖(I − P₁ − P₂)K\_θe\_s‖ ≤ e^{−θμ₃}, and ‖(I − P₁)K\_te\_s′‖ ≤ e^{−tμ₂} = e^{−θμ₃}. ∎
 
 **Reading.** With the age known, the threshold for a generic pair decays at rate μ₂ (Theorem II.3). With the age unknown, the elapsed time can absorb the Fiedler-mode difference between two same-side seeds, and the rate drops to μ₃. When in addition φ₂(s) ≠ φ₂(s′), R ≠ 0 and θ ≥ θ₀, the ratio D\_θ/δ\_θ tends to zero like e^{−θ(μ₃−μ₂)}. For seeds on opposite sides the rate μ₂ survives, but the constant drops from |φ₂(s) − φ₂(s′)| to |φ₂(s)|, which is small when s is near the cut. The lower and upper bounds in (a) agree to leading order as θ grows. R ≠ 0 is a hypothesis; it held in every random test. If R = 0 and a fourth distinct eigenvalue μ₄ exists, the shift argument of (b1) shows D\_θ decays at least as fast as e^{−θμ₄}; if there is no fourth eigenvalue, R = 0 would make the two snapshots coincide, contradicting Theorem II.1, so R ≠ 0. If μ₂ is repeated (for example on a cycle), the dichotomy disappears whenever P₂e\_s ≠ 0 and P₂e\_s and P₂e\_s′ are not positively parallel: the P₂-component of K\_θe\_s − λK\_te\_s′ is e^{−θμ₂}P₂e\_s − λe^{−tμ₂}P₂e\_s′, of norm at least e^{−θμ₂}·dist(P₂e\_s, ray of P₂e\_s′) > 0, so the rate stays μ₂.
 
@@ -401,7 +403,7 @@ Step 4 (mode 3). The P₃-component is e^{−θμ₃}(R − ξ₂χ^νP₃e\_s�
 $$\lVert P_a^-e_s\rVert\,e^{-\theta\mu_a}\;\le\;D_\theta(s,\bar s)\;\le\;\delta_\theta(s,\bar s)\;\le\;d_\theta(s,\bar s)\;\le\;\sqrt2\,e^{-\theta\mu_a}.$$
 
 
-\*Proof.\* Π commutes with each P\_k, so P\_k⁻ is an orthogonal projector and P\_a⁻Π = −P\_a⁻. Hence P\_a⁻(K\_θe\_s − λK\_te\_s̄) = (e^{−θμ\_a} + λe^{−tμ\_a})P\_a⁻e\_s, of norm at least e^{−θμ\_a}‖P\_a⁻e\_s‖ for λ ≥ 0. μ\_a exists because Σ\_kP\_k⁻e\_s = (e\_s − e\_s̄)/2 ≠ 0. Finally K\_θ(e\_s − Πe\_s) = 2Σ\_ke^{−θμ\_k}P\_k⁻e\_s with P\_k⁻e\_s = 0 for μ\_k < μ\_a, so its norm is at most 2e^{−θμ\_a}‖(e\_s − e\_s̄)/2‖ = √2e^{−θμ\_a}. ∎
+*Proof.* Π commutes with each P\_k, so P\_k⁻ is an orthogonal projector and P\_a⁻Π = −P\_a⁻. Hence P\_a⁻(K\_θe\_s − λK\_te\_s̄) = (e^{−θμ\_a} + λe^{−tμ\_a})P\_a⁻e\_s, of norm at least e^{−θμ\_a}‖P\_a⁻e\_s‖ for λ ≥ 0. μ\_a exists because Σ\_kP\_k⁻e\_s = (e\_s − e\_s̄)/2 ≠ 0. Finally K\_θ(e\_s − Πe\_s) = 2Σ\_ke^{−θμ\_k}P\_k⁻e\_s with P\_k⁻e\_s = 0 for μ\_k < μ\_a, so its norm is at most 2e^{−θμ\_a}‖(e\_s − e\_s̄)/2‖ = √2e^{−θμ\_a}. ∎
 
 The theorem compares a seed only with its own mirror image; deciding the hemisphere means beating every rival in the other half, which it does not cover. If φ₂ is antisymmetric under Π and its sign matches the anatomical hemispheres, Theorem II.4(a) gives the hemisphere at rate μ₂ instead. Real connectomes are only approximately symmetric. D\_θ is continuous in the weights for fixed θ, but μ\_a and P\_k⁻ are not defined once symmetry breaks, so the rate statement does not transfer automatically.
 
@@ -411,7 +413,7 @@ The theorem compares a seed only with its own mirror image; deciding the hemisph
 
 (b) In the same-side case of Theorem II.4(b) and for θ > max(0, (ln χ)/μ₂), D\_θ(s,s′) ≤ D⁽ᴶ⁾(s,s′) ≤ (1 + χ^ν)e^{−θμ₃}(Σ\_je^{−2τ\_jμ₃})^{1/2}.
 
-\*Proof.\* Lower bounds: keep only the first block. (a) With λ = 1, block j is K\_{θ+τ\_j}(e\_s − e\_s′), of norm at most e^{−τ\_jμ₂}d\_θ since every mode involved has μ\_k ≥ μ₂. (b) Use the λ = 1 and t of Theorem II.4(b1) for all blocks; block j is then at most (1 + χ^ν)e^{−(θ+τ\_j)μ₃}. ∎
+*Proof.* Lower bounds: keep only the first block. (a) With λ = 1, block j is K\_{θ+τ\_j}(e\_s − e\_s′), of norm at most e^{−τ\_jμ₂}d\_θ since every mode involved has μ\_k ≥ μ₂. (b) Use the λ = 1 and t of Theorem II.4(b1) for all blocks; block j is then at most (1 + χ^ν)e^{−(θ+τ\_j)μ₃}. ∎
 
 So with fixed spacing h, later scans raise the threshold by a bounded factor: at most √2·(1 + (n − 1)e^{−2θμ₂})^{1/2}·(1 − e^{−2hμ₂})^{−1/2}, combining (a) with Theorem II.3(c) (Theorem II.3(a)–(c) hold for the stacked data with the same proofs, since stacked snapshots have positive entries). Many scans packed into a short window can gain up to about √J, but in the stacked-norm model the noise budget per scan then shrinks by the same factor. Part (b) is the main point: the unknown-onset rate μ₃ persists with any number of scans, so the exact onset identification of Theorem II.2 is not stable at the precision needed to remove the penalty. If β is unknown too, the infimum runs over more, D⁽ᴶ⁾ can only be smaller, and (b) still holds.
 
@@ -431,7 +433,7 @@ $$\frac{\sqrt2\,g_r}{\sqrt{1+(n-1)\,g_2^2/T^2}}\;\le\;\delta^a(s,s')\;\le\;d^a(s
 
 (e) Relative to the map's size, the threshold is of order 1/T: the threshold divided by the map size c‖G\_Te\_s‖ is at most √n·g₂/T ≤ √n/(βμ₂T), and, for T ≥ 1/(βμ\_r), at least the bound in (c) divided by c(T/√n + g₂).
 
-\*Proof.\* (a) G\_T has positive entries (an integral of positive kernels), so the proofs of Theorem II.3(a), (b) and of the half-angle comparison apply verbatim. (b) d^a² = Σ\_{k≥2}g\_k²‖P\_k(e\_s − e\_s′)‖² lies between 2g\_r² and 2g₂² by (F3). For δ^a repeat Theorem II.3(c) with ‖P₁G\_Te\_j‖² = T²/n and ‖(I − P₁)G\_Te\_s′‖² ≤ g₂²(1 − 1/n). Finally g₂ ≤ 1/(βμ₂). (c) For βμ\_rT ≥ 1, 1 − e^{−βμ\_rT} ≥ 1 − e^{−1}; and g₂/T ≤ 1/(βμ₂T). (d) (I − P₁)G\_T = Σ\_{k≥2}g\_kP\_k → Σ\_{k≥2}P\_k/(βμ\_k) = L⁺/β. (e) ‖G\_Te\_s‖² = T²/n + Σ\_{k≥2}g\_k²‖P\_ke\_s‖² lies between T²/n and (T/√n + g₂)²; combine with the upper bound (c/√2)·√2g₂ and with (c). ∎
+*Proof.* (a) G\_T has positive entries (an integral of positive kernels), so the proofs of Theorem II.3(a), (b) and of the half-angle comparison apply verbatim. (b) d^a² = Σ\_{k≥2}g\_k²‖P\_k(e\_s − e\_s′)‖² lies between 2g\_r² and 2g₂² by (F3). For δ^a repeat Theorem II.3(c) with ‖P₁G\_Te\_j‖² = T²/n and ‖(I − P₁)G\_Te\_s′‖² ≤ g₂²(1 − 1/n). Finally g₂ ≤ 1/(βμ₂). (c) For βμ\_rT ≥ 1, 1 − e^{−βμ\_rT} ≥ 1 − e^{−1}; and g₂/T ≤ 1/(βμ₂T). (d) (I − P₁)G\_T = Σ\_{k≥2}g\_kP\_k → Σ\_{k≥2}P\_k/(βμ\_k) = L⁺/β. (e) ‖G\_Te\_s‖² = T²/n + Σ\_{k≥2}g\_k²‖P\_ke\_s‖² lies between T²/n and (T/√n + g₂)²; combine with the upper bound (c/√2)·√2g₂ and with (c). ∎
 
 **Reading.** A protein snapshot forgets the seed exponentially because the profile flattens towards uniform. Cumulative atrophy remembers the early, still-localized phase: its seed signal stays between c√2·g\_r and c√2·g₂, which tend to c√2/(βμ\_r) and c√2/(βμ₂), while the whole map grows like cT. With elapsed time and rate known, the tolerable noise is bounded below in absolute terms and shrinks only like 1/T relative to the map.
 
@@ -451,7 +453,7 @@ Suppose the data are y\_j = C·x(T\_j) at known ages θ₁, …, θ\_K > 0, wher
 
 (d) If an automorphism Π satisfies CΠ = C (every measured region on the symmetry axis, or each measurement averaging a region with its mirror image), then e\_s − e\_π(s) ∈ N, so mirror seeds are indistinguishable.
 
-\*Proof.\* (a) CK\_θce\_s = CK\_θce\_s′ for all θ.
+*Proof.* (a) CK\_θce\_s = CK\_θce\_s′ for all θ.
 
 (b1) The data are Y\_j = Σ\_ke^{−θ\_jμ\_k}·c·CP\_ke\_s. For distinct θ₁ > … > θ\_r and μ₁ < … < μ\_r, the r×r matrix [e^{−θ\_jμ\_k}] is a generalized Vandermonde matrix [z\_j^{μ\_k}] with z\_j = e^{−θ\_j}, nonsingular by strict total positivity of e^{xy}. So the data give c·CP\_ke\_s for each k. From k = 1, c·CP₁e\_s = (c/n)C1 with C1 ≠ 0 gives c, and source-separation makes s ↦ (CP\_ke\_s)\_k injective. This is a special case of dynamical-sampling results (Aldroubi, Cabrelli, Molter and Tang).
 
@@ -469,13 +471,13 @@ Consider x′ = F(x) = −βLx + g(x) with a local reaction g(x)\_i = g\_i(x\_i)
 
 **Lemma II.9.1 (strict positivity).** If x(0) ∈ X and x(0) ≠ 0, then x\_i(t) > 0 for all i and all t > 0.
 
-\*Proof.\* Write g\_i(x\_i(t)) = ϱ\_i(t)x\_i(t) with ϱ\_i(t) = ∫₀¹g\_i′(σx\_i(t))dσ, continuous and bounded by some κ₀ on X. Then x′ = A(t)x with A(t) = −βL + diag(ϱ(t)), whose off-diagonal entries βw\_ij are nonnegative. Nonnegativity of x(t) is given here by forward invariance of X (for general systems of this type it follows by substituting z = e^{κt}x and Picard iteration). With κ = κ₀ + β·max degree, x\_i′ ≥ −κx\_i + βΣ\_jw\_ijx\_j ≥ −κx\_i, so x\_i(t) ≥ x\_i(t′)e^{−κ(t−t′)} for t ≥ t′. If x\_i(t₁) = 0 for some t₁ > 0, then x\_i ≡ 0 on [0, t₁], so 0 = x\_i′ ≥ βΣ\_jw\_ijx\_j ≥ 0 there and every neighbour of i also vanishes on [0, t₁]. Connectedness spreads this to all regions, contradicting x(0) ≠ 0. ∎
+*Proof.* Write g\_i(x\_i(t)) = ϱ\_i(t)x\_i(t) with ϱ\_i(t) = ∫₀¹g\_i′(σx\_i(t))dσ, continuous and bounded by some κ₀ on X. Then x′ = A(t)x with A(t) = −βL + diag(ϱ(t)), whose off-diagonal entries βw\_ij are nonnegative. Nonnegativity of x(t) is given here by forward invariance of X (for general systems of this type it follows by substituting z = e^{κt}x and Picard iteration). With κ = κ₀ + β·max degree, x\_i′ ≥ −κx\_i + βΣ\_jw\_ijx\_j ≥ −κx\_i, so x\_i(t) ≥ x\_i(t′)e^{−κ(t−t′)} for t ≥ t′. If x\_i(t₁) = 0 for some t₁ > 0, then x\_i ≡ 0 on [0, t₁], so 0 = x\_i′ ≥ βΣ\_jw\_ijx\_j ≥ 0 there and every neighbour of i also vanishes on [0, t₁]. Connectedness spreads this to all regions, contradicting x(0) ≠ 0. ∎
 
 This is the standard strong positivity of irreducible cooperative systems (Smith 1995).
 
 **Theorem II.9 (one snapshot, nonlinear).** If Φ\_T(ce\_s) = Φ\_T′(c′e\_s′) with T, T′ > 0 and c, c′ ∈ (0, M], then T = T′, c = c′ and s = s′.
 
-\*Proof.\* Φ\_t is injective because F is locally Lipschitz: two solutions that meet at time t coincide at all earlier times. If T′ > T, then Φ\_T(ce\_s) = Φ\_T(Φ\_{T′−T}(c′e\_s′)), so ce\_s = Φ\_{T′−T}(c′e\_s′), whose entries are all positive by Lemma II.9.1, while ce\_s has a zero entry. So T = T′, and injectivity gives ce\_s = c′e\_s′. ∎
+*Proof.* Φ\_t is injective because F is locally Lipschitz: two solutions that meet at time t coincide at all earlier times. If T′ > T, then Φ\_T(ce\_s) = Φ\_T(Φ\_{T′−T}(c′e\_s′)), so ce\_s = Φ\_{T′−T}(c′e\_s′), whose entries are all positive by Lemma II.9.1, while ce\_s has a zero entry. So T = T′, and injectivity gives ce\_s = c′e\_s′. ∎
 
 The same argument covers model H of Section 2 with known parameters when both species are observed: q′ = −ρLq − k₃∘q + k₂∘p∘q and p′ = −ρ\_pLp + k₀ − k₁∘p − k₂∘p∘q, with vector rates and ρ\_p ≥ 0, possibly different from ρ. The nonnegative orthant is invariant (p\_i′ ≥ k₀,ᵢ > 0 where p\_i = 0), p stays bounded (Step 1 of the proof of Theorem I.2), and q grows at most exponentially, so solutions are global. Given p(t), q solves a linear system with nonnegative off-diagonal entries and a diagonal bounded on each compact time interval, which suffices for the argument of Lemma II.9.1 on [0, t₁]. So q(t) > 0 entrywise for t > 0 when q(0) = ce\_s, the seed state (p\*, ce\_s), with p\* = (ρ\_pL + diag k₁)⁻¹k₀ the healthy profile, cannot equal a later state, and T, c, s follow as in Theorem II.9. Identifiability from the misfolded species alone is open.
 
@@ -485,7 +487,7 @@ The same argument covers model H of Section 2 with known parameters when both sp
 $$\lVert \Phi_T(ce_s)-ce^{\alpha T}K_{\beta T}e_s\rVert\;\le\;c^2e^{\alpha T}(e^{\alpha T}-1).$$
 
 
-\*Proof.\* Write x′ = (αI − βL)x − αx∘x. By Duhamel, x(T) = e^{(αI−βL)T}x(0) − α∫₀ᵀe^{(αI−βL)(T−τ)}(x∘x)(τ)dτ. The operator norm of e^{(αI−βL)s} is e^{αs}, and it is entrywise nonnegative, so the same formula gives 0 ≤ x(τ) ≤ e^{(αI−βL)τ}ce\_s and ‖x(τ)‖ ≤ ce^{ατ}. Also ‖x∘x‖ ≤ ‖x‖\_∞‖x‖ ≤ ‖x‖². Hence the error is at most α∫₀ᵀe^{α(T−τ)}c²e^{2ατ}dτ = c²e^{αT}(e^{αT} − 1). ∎
+*Proof.* Write x′ = (αI − βL)x − αx∘x. By Duhamel, x(T) = e^{(αI−βL)T}x(0) − α∫₀ᵀe^{(αI−βL)(T−τ)}(x∘x)(τ)dτ. The operator norm of e^{(αI−βL)s} is e^{αs}, and it is entrywise nonnegative, so the same formula gives 0 ≤ x(τ) ≤ e^{(αI−βL)τ}ce\_s and ‖x(τ)‖ ≤ ce^{ατ}. Also ‖x∘x‖ ≤ ‖x‖\_∞‖x‖ ≤ ‖x‖². Hence the error is at most α∫₀ᵀe^{α(T−τ)}c²e^{2ατ}dτ = c²e^{αT}(e^{αT} − 1). ∎
 
 The decoders of Sections 3.4–3.5 already treat the amount as unknown, so they succeed on Fisher–KPP data when ‖η‖ plus this error stays below the linear threshold for amount ce^{αT}. That threshold is of order ce^{αT}e^{−βTμ₂} for a generic pair with known age (e^{−βTμ₃} for the unknown-onset decoder on same-side pairs), so the transfer needs c(e^{αT} − 1) ≲ e^{−βTμ₂} (respectively e^{−βTμ₃}) up to network constants: it applies only while the seeded amount is exponentially small. Once regions saturate, the order in which regions fill carries the seed, closer to arrival-time and rumour-source problems (Shah and Zaman 2011; Pinto, Thiran and Vetterli 2012); whether that regime is better conditioned is open.
 
@@ -582,6 +584,10 @@ The models are deterministic, the network is fixed and known, transport is symme
 
 Lemma II.1.1, Theorem II.1 (for an arbitrary real symmetric matrix and arbitrary filters positive at its eigenvalues, with h(L) defined through the eigendecomposition given by Mathlib's spectral theorem, and a check that this h(L) acts as h(μ) on every eigenvector with eigenvalue μ), Corollary II.1.3, Theorem II.2(a), (b) and (c) (including uniqueness of the linear solution), Lemma II.9.1 and Theorem II.9 (with each g\_i continuously differentiable on ℝ) are formalised and compiled in Lean 4 (version 4.38.0-rc2) with Mathlib (commit 28937b8), using only the standard axioms propext, Classical.choice and Quot.sound. Remark II.1.2, the facts (F1) and (F3), the list of covered observation models after Theorem II.1 (including the random-walk Laplacian), Theorems II.3 to II.8, the model-H extension after Theorem II.9, Proposition II.10 and all of Part I are not formalised; the natural next targets are the linear-algebra cores, Theorem I.3(b) and (c) and Theorem I.4(3). The dynamical parts of Part I rely on Perron–Frobenius, comparison and persistence theory, which are not yet in Mathlib in usable form. The connectome is the copy distributed with the ENIGMA Toolbox; regional FTD atrophy maps were not analysed here (openly licensed group maps exist on Zenodo). Scripts for all numerical checks and the Lean project are at https://github.com/alan-okpechi-calderon/ftd-protein-spread-papers.
 
+## Data and acknowledgements
+
+The group structural connectome used in Section 4 was obtained from the ENIGMA Toolbox (Larivière et al. 2021), which is distributed under the BSD 3-Clause licence and provides the matrix as derived from Human Connectome Project data (Van Essen et al. 2013). Data were provided in part by the Human Connectome Project, WU-Minn Consortium (Principal Investigators: David Van Essen and Kamil Ugurbil; 1U54MH091657) funded by the 16 NIH Institutes and Centers that support the NIH Blueprint for Neuroscience Research; and by the McDonnell Center for Systems Neuroscience at Washington University. The matrix is not redistributed with this paper; the code repository (https://github.com/alan-okpechi-calderon/ftd-protein-spread-papers) contains a script that downloads it from the ENIGMA Toolbox at a pinned commit, together with the code behind every number reported here.
+
 ## References
 
 - [AC Immune (March 2026), first in-vivo TDP-43 PET images with ACI-19626](https://www.biospace.com/press-releases/ac-immune-presents-first-in-vivo-images-of-brain-tdp-43-pathology-from-phase-1-trial-of-pet-tracer-aci-19626-at-ad-pdtm-2026)
@@ -604,7 +610,7 @@ Lemma II.1.1, Theorem II.1 (for an arbitrary real symmetric matrix and arbitrary
 - Hale, Waltman (1989), Persistence in infinite-dimensional systems, SIAM J. Math. Anal. 20:388–395.
 - Hu C, Hua X, Ying J, Thompson PM, El Fakhri G, Li Q (2016), Localizing sources of brain disease progression with network diffusion model, IEEE J. Sel. Topics Signal Process. 10(7):1214–1225, doi:10.1109/JSTSP.2016.2601695.
 - Kato (1995), Perturbation Theory for Linear Operators, Springer.
-- Larivière S, Paquola C, Park B-y, et al. (2021), The ENIGMA Toolbox: multiscale neural contextualization of multisite neuroimaging datasets, Nat. Methods 18(7):698–700.
+- Larivière S, Paquola C, Park B-y, et al. (2021), The ENIGMA Toolbox: multiscale neural contextualization of multisite neuroimaging datasets, Nat. Methods 18(7):698–700, doi:10.1038/s41592-021-01186-4.
 - Li, Shuai (2009), Global stability of an epidemic model in a patchy environment, Canad. Appl. Math. Quart. 17:175–187.
 - Magal, Zhao (2005), Global attractors and steady states for uniformly persistent dynamical systems, SIAM J. Math. Anal. 37:251–275.
 - Maia PD, Pandya S, Freeze B, Torok J, Gupta A, Zeighami Y, Raj A (2020), Origins of atrophy in Parkinson linked to early onset and local transcription patterns, Brain Commun. 2(2):fcaa065
